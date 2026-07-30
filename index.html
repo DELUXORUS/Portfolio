@@ -14,14 +14,14 @@
     <aside class="card sidebar">
       <img class="avatar" src="avatar.png" alt="AP" />
       <h1>Александр Пичугин</h1>
-      <div class="role">Machine Learning Engineer | DL & C++</div>
+      <div class="role">AI & ML Engineer | Agentic Systems, DL, C++</div>
 
         <p class="about">
-        Специализируюсь на машинном и глубоком обучении. Развиваюсь как T-shaped специалист: имею сильную инженерную базу (C++, Linux) и глубоко погружаюсь в математику и архитектуру ML/DL алгоритмов.
+        Специализируюсь на проектировании интеллектуальных агентов (LLM) и разработке ML-систем полного цикла. Развиваюсь как T-shaped специалист: имею сильную инженерную базу (C++, Linux, асинхронный Backend) и глубоко понимаю архитектуру ML/DL алгоритмов.
         <br><br>
-        Умею выстраивать end-to-end пайплайны: от глубокого EDA и Feature Engineering до выбора архитектуры, настройки цикла обучения и валидации. Имею практический опыт решения задач классического ML (табличные данные), Computer Vision (классификация, детекция, сегментация) и NLP.
+        Умею выстраивать end-to-end пайплайны: от глубокого EDA и обучения моделей (Computer Vision, NLP) до их интеграции в отказоустойчивые микросервисы (FastAPI, RabbitMQ, Docker). 
         <br><br>
-        Особое внимание уделяю "подкапотной" работе моделей, понимаю эволюцию подходов (от RNN до Transformers, от SGD до AdamW) и умею писать эффективный код.
+        Фокусируюсь на разработке RAG-систем, оптимизации векторного поиска (pgvector, ONNX) и создании стейтфул-агентов, готовых к высоким нагрузкам в production.
         </p>
 
       <div class="links">
@@ -43,97 +43,44 @@
     <div class="section-title">Стек технологий</div>
     <div class="stack">
         <span class="tag">Python</span>
-        <span class="tag">PyTorch</span>
+        <span class="tag">LangGraph & LLM</span>
+        <span class="tag">FastAPI</span>
+        <span class="tag">PyTorch / ONNX</span>
+        <span class="tag">PostgreSQL (pgvector)</span>
+        <span class="tag">RabbitMQ</span>
+        <span class="tag">Docker</span>
+        <span class="tag">C++ (STL, IPC)</span>
         <span class="tag">Pandas & NumPy</span>
         <span class="tag">Scikit-Learn</span>
         <span class="tag">OpenCV</span>
-        <span class="tag">C++ (STL, Multithreading)</span>
-        <span class="tag">Docker</span>
-        <span class="tag">FastAPI</span>
-        <span class="tag">Apache Kafka</span>
-        <span class="tag">MLflow</span>
-        <span class="tag">Matplotlib / Seaborn</span>
-        <span class="tag">Linux / POSIX</span>
         <span class="tag">Git & Bash</span>
-        <span class="tag">SQL (MySQL / PostgreSQL)</span>
-    </div>
-    </div>
-
-    <div class="section reveal">
-    <div class="section-title">Опыт и ключевые навыки</div>
-    <div class="timeline">
-
-        <article class="item">
-        <div class="item-top">
-            <div>
-            <h3>ML/DL Researcher & Developer</h3>
-            <div class="place">Applied Data Science / Kaggle Competitions</div>
-            </div>
-            <div class="date">2023 — настоящее время</div>
-        </div>
-
-        <p>
-            Систематическое изучение и решение прикладных задач машинного обучения, проектирование нейросетевых архитектур и пайплайнов обработки данных.
-            <br><br>
-            • <strong>Пайплайны данных:</strong> Написание кастомных Dataset/DataLoader, аугментация изображений, токенизация текстов, обработка пропусков и создание сложных нелинейных признаков.<br>
-            • <strong>Архитектуры:</strong> Практическое применение современных архитектур CNN для CV-задач, RNN и Transformers для анализа последовательностей.<br>
-            • <strong>Обучение и оптимизация:</strong> Тонкая настройка гиперпараметров, анализ сходимости моделей при использовании различных математических оптимизаторов (SGD, Adam, AdamW). Управление экспериментами с помощью MLflow.<br>
-            • <strong>Валидация:</strong> Настройка надежных схем кросс-валидации (K-Fold, Stratified splits) для предотвращения Data Leakage и объективной оценки качества моделей на дисбалансных выборках.
-        </p>
-        </article>
-
+        <span class="tag">Linux / POSIX</span>
     </div>
     </div>
 
       <div class="section reveal">
-        <div class="section-title">Проектное портфолио (Kaggle & Applied ML)</div>
+        <div class="section-title">Проектное портфолио и Инженерия</div>
         <div class="timeline">
 
         <article class="item project-card">
             <div class="item-top">
             <div>
-                <h3>Computer Vision: От классификации до сегментации</h3>
-                <div class="place">PyTorch / OpenCV / CNN / Object Detection</div>
+                <h3>Intelligent RAG Agent & Telegram Bot</h3>
+                <div class="place">FastAPI / LangGraph / RabbitMQ / PostgreSQL / FastEmbed</div>
             </div>
             </div>
             <p>
-            Реализация полного спектра CV-задач с использованием сверточных нейросетей (CNN).
-            <br><br>
-            • <strong>Классификация:</strong> Построение пайплайна обучения и стратифицированной кросс-валидации для <em>Cassava Leaf Disease</em>. Борьба с сильным дисбалансом классов.<br>
-            • <strong>Детекция объектов:</strong> Локализация сложных перекрывающихся паттернов (<em>Global Wheat Detection</em>), работа с Bounding Boxes и адаптация функций потерь под задачи детекции.<br>
-            • <strong>Сегментация:</strong> Выделение точных масок объектов и дефектов на индустриальных изображениях (<em>Carvana Image Masking</em>, <em>Severstal Steel Defect Detection</em>).
+            Разработка отказоустойчивой системы поиска и рекомендаций на базе мультимодального LLM-агента. Проект демонстрирует навыки Backend-архитектуры и MLOps.
             </p>
-        </article>
-
-        <article class="item project-card">
-            <div class="item-top">
-            <div>
-                <h3>Natural Language Processing (NLP)</h3>
-                <div class="place">PyTorch / RNN / Transformers / Word2Vec</div>
+            <ul class="resume-list">
+                <li><strong>Архитектура:</strong> Спроектировал асинхронное ядро на FastAPI. Внедрил брокер <strong>RabbitMQ</strong> для асинхронной маршрутизации задач, полностью защитив Event Loop от блокировок при тяжелых ML-вычислениях.</li>
+                <li><strong>LLM & LangGraph:</strong> Реализовал stateful-агента. Оптимизировал граф вызовов: объединил классификацию интентов и парсинг фильтров в единый узел (Unified Parsing + Query Expansion), снизив latency и расход токенов.</li>
+                <li><strong>Vector DB & Гибридный поиск:</strong> Настроил PostgreSQL с расширением <strong>pgvector</strong> (HNSW-индексы). С нуля реализовал алгоритм <strong>Reciprocal Rank Fusion (RRF)</strong> для слияния результатов векторного (семантического) и классического фильтрационного поиска.</li>
+                <li><strong>Data Ingestion:</strong> Написал высокопроизводительный скрипт пакетного сидинга данных (pandas, asyncpg, batching) и векторизации 40 000+ записей через ONNX Runtime на GPU/CPU.</li>
+            </ul>
+            <div class="project-link">
+            <a href="https://github.com/DELUXORUS/Agent" target="_blank">GitHub проекта</a>
             </div>
-            </div>
-            <p>
-            Решение задач классификации текстов и моделирования последовательностей.
-            <br><br>
-            • Построение пайплайнов предобработки неструктурированного текста и обучения векторных представлений слов (эмбеддингов).<br>
-            • Сравнительный анализ архитектур: от рекуррентных нейросетей (LSTM/GRU) до современных трансформеров (Transformers). Настройка механизмов внимания (Self-Attention) для глубокого контекстного анализа.
-            </p>
-        </article>
-
-        <article class="item project-card">
-            <div class="item-top">
-            <div>
-                <h3>Predictive Modeling на масштабных данных</h3>
-                <div class="place">Scikit-Learn / Pandas / Feature Engineering</div>
-            </div>
-            </div>
-            <p>
-            Работа с высокоразмерными табличными данными и предсказательное моделирование (<em>Home Credit Default Risk</em>, <em>Santander Customer Transaction Prediction</em>).
-            <br><br>
-            • Проведение глубокого разведочного анализа данных (EDA) с использованием Pandas и Matplotlib на датасетах с миллионами строк.<br>
-            • Продвинутый Feature Engineering: агрегация данных, кодирование категориальных признаков, масштабирование, обработка аномалий и разреженных матриц.<br>
-            • Обучение ансамблевых моделей (Random Forest, Gradient Boosting), калибровка вероятностей для задач кредитного скоринга и бинарной классификации.
-            </p>
         </article>
 
         <article class="item project-card">
@@ -144,10 +91,12 @@
             </div>
             </div>
             <p>
-            Разработка клиент-серверной многопроцессорной системы для параллельного анализа данных в Linux. Настройка межпроцессного взаимодействия (IPC) с использованием Shared Memory и семафоров.
-            <br><br>
-            Глубоко понимаю внутренние механизмы C++: управление памятью, жизненный цикл объектов, семантику перемещения, многопоточность и внутреннее устройство STL. Этот строгий инженерный фундамент помогает мне писать оптимизированный код, минимизировать overhead и уверенно работать с "узкими" местами при деплое тяжелых ML-моделей.
+            Разработка клиент-серверной многопроцессорной системы для параллельного анализа данных в Linux. 
             </p>
+            <ul class="resume-list">
+                <li>Настройка межпроцессного взаимодействия (IPC) с использованием Shared Memory и семафоров.</li>
+                <li>Работа с внутренними механизмами C++: управление памятью, многопоточность, семантика перемещения и оптимизация производительности (STL). Данный опыт позволяет мне эффективно профилировать и деплоить узкие места ML-пайплайнов.</li>
+            </ul>
             <div class="project-link">
             <a href="https://github.com/DELUXORUS/Kasperskiy_Test_task" target="_blank">GitHub проекта</a>
             </div>
@@ -155,6 +104,47 @@
 
         </div>
       </div>
+
+    <div class="section reveal">
+    <div class="section-title">Опыт в Machine Learning & Deep Learning</div>
+    <div class="timeline">
+
+        <article class="item project-card">
+            <div class="item-top">
+            <div>
+                <h3>Computer Vision: От классификации до сегментации</h3>
+                <div class="place">PyTorch / OpenCV / CNN / Kaggle</div>
+            </div>
+            </div>
+            <p>
+            Реализация полного спектра CV-задач с использованием сверточных нейросетей.
+            </p>
+            <ul class="resume-list">
+                <li><strong>Классификация:</strong> Решение задачи <em>Cassava Leaf Disease</em>. Разработка надежных схем стратифицированной кросс-валидации для предотвращения Data Leakage на сильно дисбалансных выборках.</li>
+                <li><strong>Детекция объектов:</strong> Локализация перекрывающихся паттернов (<em>Global Wheat Detection</em>) с адаптацией функций потерь под Bounding Boxes.</li>
+                <li><strong>Сегментация:</strong> Выделение точных масок объектов и дефектов на индустриальных снимках (<em>Carvana Image Masking</em>, <em>Severstal Steel Defect Detection</em>).</li>
+            </ul>
+        </article>
+
+        <article class="item project-card">
+            <div class="item-top">
+            <div>
+                <h3>Predictive Modeling & NLP</h3>
+                <div class="place">Scikit-Learn / Transformers / MLflow</div>
+            </div>
+            </div>
+            <p>
+            Работа с высокоразмерными данными и анализ последовательностей.
+            </p>
+            <ul class="resume-list">
+                <li>Глубокий EDA датасетов с миллионами строк (<em>Home Credit Default Risk</em>). Продвинутый Feature Engineering: обработка аномалий, агрегация признаков, калибровка вероятностей для ансамблей (Random Forest, Gradient Boosting).</li>
+                <li>Сравнительный анализ архитектур RNN (LSTM/GRU) и Transformers. Построение пайплайнов токенизации и настройки механизмов Self-Attention для контекстного анализа текстов.</li>
+                <li>Управление экспериментами, логирование метрик и артефактов с помощью MLflow.</li>
+            </ul>
+        </article>
+
+    </div>
+    </div>
 
     <div class="section reveal">
     <div class="section-title">Образование</div>
