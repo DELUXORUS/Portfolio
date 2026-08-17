@@ -16,11 +16,9 @@
       <h1>Александр Пичугин</h1>
       <div class="role">AI & ML Engineer | Agentic Systems, DL, C++</div>
 
-        <p class="about">
-        Люблю решать сложные инженерные задачи и доводить ML-модели до реального продакшена. Развиваюсь на стыке Data Science и Backend-разработки: отлично знаю математику и алгоритмы, но при этом умею писать надежный асинхронный код, поднимать микросервисы и работать с инфраструктурой.
-        <br><br>
-        Сейчас сфокусирован на RAG-системах, оптимизации векторного поиска и создании стейтфул-агентов, которые приносят понятную пользу бизнесу и работают без сбоев под нагрузкой.
-        </p>
+      <p class="about">
+        AI-инженер с упором на агентные системы и RAG-пайплайны. Подхожу к задачам со стороны системного бэкенда: выстраиваю отказоустойчивую архитектуру вокруг LLM для реального продакшена, оптимизирую работу с памятью и устраняю узкие места в производительности на C++. Делаю решения, которые стабильно держат нагрузку и решают практические задачи бизнеса.
+      </p>
 
       <div class="links">
         <a class="link-btn" href="https://github.com/DELUXORUS" target="_blank">GitHub</a>
@@ -38,134 +36,130 @@
     </aside>
 
     <section class="card content">
-    <div class="section-title">Стек технологий</div>
-    <div class="stack">
+      <div class="section-title">Стек технологий</div>
+      <div class="stack">
         <span class="tag">Python</span>
-        <span class="tag">LangGraph & LLM</span>
-        <span class="tag">FastAPI</span>
-        <span class="tag">PyTorch / ONNX</span>
-        <span class="tag">PostgreSQL (pgvector)</span>
-        <span class="tag">RabbitMQ</span>
-        <span class="tag">Docker</span>
         <span class="tag">C++ (STL, IPC)</span>
-        <span class="tag">Pandas & NumPy</span>
-        <span class="tag">Scikit-Learn</span>
+        <span class="tag">LangGraph & Agents</span>
+        <span class="tag">RAG (HyDE, RRF)</span>
+        <span class="tag">PostgreSQL (pgvector)</span>
+        <span class="tag">vLLM & llama.cpp</span>
+        <span class="tag">PyTorch & Transformers</span>
+        <span class="tag">ONNX Runtime</span>
+        <span class="tag">FastAPI & AsyncIO</span>
+        <span class="tag">Redis (Semantic Cache)</span>
+        <span class="tag">RabbitMQ</span>
         <span class="tag">OpenCV</span>
-        <span class="tag">Git & Bash</span>
-        <span class="tag">Linux / POSIX</span>
-    </div>
-    
-    <div class="section reveal">
+        <span class="tag">Langfuse</span>
+        <span class="tag">Prometheus & Grafana</span>
+        <span class="tag">ELK Stack</span>
+        <span class="tag">Docker</span>
+        <span class="tag">Git & Linux</span>
+      </div>
+      
+      <div class="section reveal">
         <div class="section-title">Опыт работы</div>
         <div class="timeline">
-            <article class="item project-card">
-                <div class="item-top">
-                <div>
-                    <h3>Middle ML Engineer / AI Developer</h3>
-                    <div class="place">B2B-интегратор (NDA) • Промышленная автоматизация</div>
-                </div>
-                <div class="date">Август 2024 — Август 2026</div>
-                </div>
-                
-                <p style="margin-bottom: 20px;">
-                <strong>О проекте:</strong> Участвовал в разработке on-premise AI-помощника для заводских инженеров. Система помогала наладчикам быстро находить документацию по ремонту и нужные запчасти во внутренних базах, используя текстовые описания поломок или фотографии деталей.
-                </p>
+          <article class="item project-card">
+            <div class="item-top">
+              <div>
+                <h3>Middle ML Engineer / AI Developer</h3>
+                <div class="place">B2B-интегратор (NDA) • Промышленная автоматизация</div>
+              </div>
+              <div class="date">Август 2024 — Август 2026</div>
+            </div>
+            
+            <p style="margin-bottom: 14px;">
+              <strong>О проекте:</strong> Разработка on-premise AI-помощника для промышленных предприятий. Система помогает инженерам-наладчикам находить инструкции по ремонту и артикулы деталей во внутренних базах по техническому сленгу и фотографиям поломок.
+            </p>
 
-                <div style="margin-bottom: 10px;"><strong>Задачи и технические решения:</strong></div>
-                <ul class="resume-list">
-                    <li style="margin-bottom: 15px;"><strong>Адаптация поиска под сленг рабочих (HyDE и RRF):</strong> На производстве инженеры редко пишут официальными терминами, чаще описывают проблему своими словами («стучит шпиндель»). Чтобы векторный поиск находил нужные мануалы, я добавил пайплайн HyDE — перед поиском локальная нейросеть переводила сленг в формальный лог неисправности. Сам поиск сделал гибридным (в PostgreSQL): объединил поиск по смыслу и точное совпадение сложных артикулов (использовал алгоритм смешивания выдачи RRF). Это подняло точность нахождения нужной инструкции с первого раза до 81%.</li>
-                    
-                    <li style="margin-bottom: 15px;"><strong>Оптимизация работы с фото на слабом железе (C++ и IPC):</strong> Рабочие фотографировали детали для поиска по базе. Обработка картинок на Python сильно грузила систему (FastAPI воркеры подвисали из-за блокировки GIL). Так как сервера на заводах слабые, я вынес всю работу со зрением (OpenCV и инференс ONNX) в отдельный микросервис на C++. Чтобы быстро передавать фото между Python и C++ без сетевых задержек, настроил обмен напрямую через общую оперативную память (POSIX Shared Memory). В итоге время обработки одного кадра упало с 250 мс до 15 мс, и транспортный слой перестал «задыхаться».</li>
-                    
-                    <li style="margin-bottom: 15px;"><strong>Жесткая фильтрация контекста (решение проблемы галлюцинаций):</strong> Было критически важно, чтобы нейросеть случайно не посоветовала инструкцию от станка версии 2018 года для оборудования 2023 года — это привело бы к поломке. Я полностью убрал фильтрацию оборудования из промптов LLM и перенес её на уровень жестких SQL-запросов к базе. В модель подавался только 100% безопасный текст. Это исключило фатальные ошибки и ускорило старт генерации ответа, так как мы сократили размер запроса к нейросети почти вдвое.</li>
-                    
-                    <li><strong>Снижение нагрузки на GPU (Семантический кэш):</strong> Разные смены часто задавали одни и те же типовые вопросы (например, про калибровку конкретных датчиков). Чтобы не дергать каждый раз нейросеть, я прикрутил семантическое кэширование через Redis. Если смысл нового запроса на 95% совпадал с уже отвеченным, система отдавала готовый текст. Это позволило закрывать кэшем около 28% вопросов и здорово разгрузило заводские видеокарты.</li>
-                </ul>
-            </article>
+            <ul class="resume-list" style="list-style: none; padding-left: 0;">
+              <li style="margin-bottom: 8px;">— Спроектировал пайплайн агента на LangGraph, внедрил HyDE для распознавания рабочего сленга и собрал гибридный поиск в PostgreSQL (pgvector + GIN-индексы артикулов) через алгоритм RRF.</li>
+              <li style="margin-bottom: 8px;">— Написал микросервис на C++ (OpenCV, ONNX) для обхода Python GIL при обработке фото, настроив Zero-Copy обмен через POSIX Shared Memory для исключения сетевых задержек.</li>
+              <li style="margin-bottom: 8px;">— Перенес проверку совместимости оборудования из промптов LLM на уровень строгих SQL-запросов, исключив галлюцинации и сократив размер контекста вдвое.</li>
+              <li style="margin-bottom: 8px;">— Настроил семантический кэш в Redis (перехват похожих вопросов с совпадением >95%), разгрузив локальные GPU на 28%.</li>
+              <li style="margin-bottom: 12px;">— Внедрил сквозную трассировку (Trace ID) и структурированное логирование (ELK Stack, Prometheus) для мониторинга и отладки микросервисов в закрытом контуре.</li>
+            </ul>
+
+            <div style="font-size: 0.9em; color: var(--text-muted, #71717a); margin-top: 10px;">
+              <strong>Стек:</strong> Python, C++, LangGraph, FastAPI, PostgreSQL (pgvector), Redis, RabbitMQ, POSIX IPC, OpenCV, ONNX Runtime, Llama-3, ELK Stack, Prometheus.
+            </div>
+          </article>
         </div>
-    </div>
+      </div>
 
       <div class="section reveal">
         <div class="section-title">Системная инженерия (Pet-Project)</div>
         <div class="timeline">
-        <article class="item project-card">
+          <article class="item project-card">
             <div class="item-top">
-            <div>
+              <div>
                 <h3>High-Performance Client-Server File Analysis</h3>
                 <div class="place">C++ / POSIX / IPC / Linux</div>
+              </div>
             </div>
-            </div>
-            <p>
-            Написал клиент-серверное приложение под Linux для параллельной обработки данных. 
+            <p style="margin-bottom: 10px;">
+              Клиент-серверное приложение под Linux для параллельной обработки данных.
             </p>
-            <ul class="resume-list">
-                <li style="margin-bottom: 10px;">Настроил общение между процессами (IPC) через разделяемую память и семафоры.</li>
-                <li>Глубоко погрузился в многопоточность, STL и ручное управление памятью. Этот фундамент сейчас очень помогает мне находить и точечно чинить узкие места в Python-коде и ML-пайплайнах.</li>
+            <ul class="resume-list" style="list-style: none; padding-left: 0;">
+              <li style="margin-bottom: 6px;">— Настроил межпроцессное взаимодействие (IPC) через разделяемую память и POSIX-семафоры.</li>
+              <li>— Реализовал многопоточную обработку на STL с ручным управлением ресурсами и памятью.</li>
             </ul>
-            <div class="project-link" style="margin-top: 15px;">
-            <a href="https://github.com/DELUXORUS/Kasperskiy_Test_task" target="_blank">GitHub проекта</a>
+            <div class="project-link" style="margin-top: 12px;">
+              <a href="https://github.com/DELUXORUS/Kasperskiy_Test_task" target="_blank">GitHub проекта</a>
             </div>
-        </article>
+          </article>
         </div>
       </div>
 
-    <div class="section reveal">
-    <div class="section-title">Опыт в Machine Learning & Deep Learning</div>
-    <div class="timeline">
-
-        <article class="item project-card">
+      <div class="section reveal">
+        <div class="section-title">Опыт в Machine Learning & Deep Learning</div>
+        <div class="timeline">
+          <article class="item project-card">
             <div class="item-top">
-            <div>
-                <h3>Computer Vision: От классификации до сегментации</h3>
+              <div>
+                <h3>Computer Vision: Классификация и сегментация</h3>
                 <div class="place">PyTorch / OpenCV / CNN / Kaggle</div>
+              </div>
             </div>
-            </div>
-            <p>
-            Решал практические задачи компьютерного зрения с помощью сверточных нейросетей.
-            </p>
-            <ul class="resume-list">
-                <li style="margin-bottom: 10px;"><strong>Классификация:</strong> Научился бороться с утечками данных на сильно дисбалансных выборках, выстраивая надежную кросс-валидацию (<em>Cassava Leaf Disease</em>).</li>
-                <li><strong>Детекция и сегментация:</strong> Адаптировал функции потерь под перекрывающиеся объекты и научился выделять точные маски на индустриальных снимках (<em>Global Wheat</em>, <em>Carvana</em>).</li>
+            <ul class="resume-list" style="list-style: none; padding-left: 0;">
+              <li style="margin-bottom: 6px;">— Обучал CNN-модели на сильно несбалансированных данных с контролем утечек и кросс-валидацией (<em>Cassava Leaf Disease</em>).</li>
+              <li>— Настраивал функции потерь под детекцию перекрывающихся объектов и сегментацию масок на снимках (<em>Global Wheat</em>, <em>Carvana</em>).</li>
             </ul>
-        </article>
+          </article>
 
-        <article class="item project-card">
+          <article class="item project-card">
             <div class="item-top">
-            <div>
+              <div>
                 <h3>Predictive Modeling & NLP</h3>
                 <div class="place">Scikit-Learn / Transformers / MLflow</div>
+              </div>
             </div>
+            <ul class="resume-list" style="list-style: none; padding-left: 0;">
+              <li style="margin-bottom: 6px;">— Проводил EDA и пайплайны генерации признаков на табличных данных из миллионов строк, калибровал ансамбли (<em>Home Credit Risk</em>).</li>
+              <li>— Экспериментировал с архитектурами RNN и трансформеров, логируя метрики и артефакты через MLflow.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+
+      <div class="section reveal">
+        <div class="section-title">Образование</div>
+        <div class="timeline">
+          <article class="item">
+            <div class="item-top">
+              <div>
+                <h3>Бакалавриат — Информатика и вычислительная техника</h3>
+                <div class="place">МГТУ им. Н. Э. Баумана</div>
+              </div>
+              <div class="date">2023 — 2027 (4 курс)</div>
             </div>
             <p>
-            Анализировал объемные табличные данные и работал с текстовыми последовательностями.
+              Базовая подготовка по высшей математике, алгоритмам и структурам данных. Практика в системном программировании, архитектуре вычислительных систем и контейнеризации.
             </p>
-            <ul class="resume-list">
-                <li style="margin-bottom: 10px;">Проводил глубокий разведочный анализ (EDA) датасетов из миллионов строк (<em>Home Credit Risk</em>). Собирал сложные признаки и калибровал вероятности для ансамблей моделей.</li>
-                <li>Сравнивал классические RNN с современными трансформерами, настраивал механизмы Self-Attention и логировал все этапы экспериментов через MLflow.</li>
-            </ul>
-        </article>
-
-    </div>
-    </div>
-
-    <div class="section reveal">
-    <div class="section-title">Образование</div>
-    <div class="timeline">
-        <article class="item">
-        <div class="item-top">
-            <div>
-            <h3>Бакалавриат — Информатика и вычислительная техника</h3>
-            <div class="place">МГТУ им. Н. Э. Баумана</div>
-            </div>
-            <div class="date">2023 — 2027 (4 курс)</div>
+          </article>
         </div>
-        <p>
-            Сильная база по высшей математике, линейной алгебре и статистике. Параллельно с учебой получил отличную практику в системном программировании, архитектуре вычислительных систем и работе с Docker.
-        </p>
-        </article>
-    </div>
-    </div>
-
+      </div>
     </section>
   </main>
 
